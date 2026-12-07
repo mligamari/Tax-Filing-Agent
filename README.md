@@ -45,10 +45,9 @@ What to try:
    headers and value shapes like `###-##-####`, never a value. The **Audit log** shows
    what left the computer (with the offline rules, nothing).
 
-The tidy Virginia sample also makes the quarterly unemployment-insurance file, in EFW2 or
-ICESA format, for the
-Virginia Employment Commission (marked provisional, see below). To use Claude instead
-of the offline rules, install `".[ai]"` and start the demo from a terminal where
+The tidy Virginia sample also makes the quarterly unemployment-insurance file for the
+Virginia Employment Commission, in EFW2 or ICESA format (marked provisional, see below).
+To use Claude instead of the offline rules, install `".[ai]"` and start the demo from a terminal where
 `ANTHROPIC_API_KEY` is set; the screen shows the exact message before you press Send.
 
 ![Column mapping step, with two fields left for the person to choose](docs/demo-mapping.png)
