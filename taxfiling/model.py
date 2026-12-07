@@ -1,7 +1,7 @@
 """Format-neutral data model for one employer's wage report.
 
 Readers (the spreadsheet reader, driven by a column mapping) produce these objects;
-format writers (EFW2, later ICESA) consume them. Amounts are Decimal dollars.
+format writers (EFW2, ICESA) consume them. Amounts are Decimal dollars.
 """
 from __future__ import annotations
 
@@ -53,6 +53,7 @@ class Employer:
     terminating_business: bool = False
     state_ids: dict[str, str] = field(default_factory=dict)  # state postal code -> state employer account
     ui_accounts: dict[str, str] = field(default_factory=dict)  # state postal code -> unemployment-insurance account
+    ui_rates: dict[str, Decimal] = field(default_factory=dict)  # state postal code -> UI tax rate (0.025 = 2.5%)
 
 
 @dataclass

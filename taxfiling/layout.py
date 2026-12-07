@@ -3,7 +3,7 @@
 Nothing in this module knows about EFW2 or ICESA. A layout file lists, for every
 record type, each field's position, type and padding rule; this module turns a
 dict of values into a fixed-width line and back again. Format-specific code
-(formats/efw2.py, later formats/icesa.py) only decides which values go in.
+(formats/efw2.py, formats/icesa.py) only decides which values go in.
 
 Field types:
   const  literal value from the table ("value"), e.g. the record identifier

@@ -4,6 +4,7 @@
     python -m taxfiling check "W2 REPORT 2025.txt" --state VA --input W2.xlsx
     python -m taxfiling ui --state VA --quarter 1 --input W2.xlsx --submitter submitter.json [--year 2025]
     python -m taxfiling check-ui "VEC UI 2025 Q1.txt" --state VA --quarter 1 [--input W2.xlsx --submitter ...]
+    python -m taxfiling ui --format icesa --state VA --quarter 1 --input W2.xlsx --submitter submitter.json
     python -m taxfiling show "W2 REPORT 2025.txt" --record RW --limit 2
     python -m taxfiling layout efw2_ty2025 --record RO
     python -m taxfiling map --input export.xlsx [--ai none|claude|local] [--dry-run]
@@ -22,10 +23,12 @@ from decimal import Decimal
 from pathlib import Path
 
 from .check import check_file, format_report
+from .check_icesa import check_icesa_file
 from .check_quarterly import check_quarterly_file
 from .config import apply_employer_settings, load_submitter
 from .formats.efw2 import build_efw2
 from .formats.efw2_quarterly import build_efw2_quarterly
+from .formats.icesa import build_icesa
 from .layout import available_layouts, load_layout
 from .model import WageReport
 from .privacy import mask_ssn
@@ -61,10 +64,13 @@ def _load_source(args, layout, need_submitter: bool) -> tuple[WageReport, object
 
 
 def _year_in_file(path: Path) -> int | None:
-    """The tax year in a wage file's first RE record (positions 3-6), if there is one."""
+    """The tax year in a wage file's first employer record, if there is one: EFW2 RE positions 3-6,
+    ICESA E positions 2-5."""
     for line in path.read_bytes().decode("ascii", errors="replace").splitlines():
         if line.startswith("RE") and line[2:6].isdigit():
             return int(line[2:6])
+        if line.startswith("E") and line[1:5].isdigit():
+            return int(line[1:5])
     return None
 
 
@@ -130,8 +136,18 @@ def _load_quarterly(args, profile) -> tuple:
     return report, issues
 
 
+UI_REPORTS = {"efw2": "ui_quarterly", "icesa": "ui_quarterly_icesa"}
+
+
+def _ui_writer_and_checker(layout):
+    """The writer and checker for a quarterly UI layout: EFW2 (RA...RF) or ICESA (A...F)."""
+    if layout.format == "ICESA":
+        return build_icesa, check_icesa_file
+    return build_efw2_quarterly, check_quarterly_file
+
+
 def cmd_ui(args) -> int:
-    profile = report_profile(args.state, "ui_quarterly", args.year)
+    profile = report_profile(args.state, UI_REPORTS[args.format], args.year)
     layout = profile_layout(profile)
     if not args.submitter:
         raise SystemExit("--submitter is required to write a file (it supplies the RA record and UI account)")
@@ -142,14 +158,15 @@ def cmd_ui(args) -> int:
         _print_issues("Input problems", issues, limit=args.max_messages)
         print("No file written.")
         return 1
-    text, build_issues = build_efw2_quarterly(report, layout, profile)
+    build, check = _ui_writer_and_checker(layout)
+    text, build_issues = build(report, layout, profile)
     issues.extend(build_issues)
     _print_issues("Input notes", issues, limit=args.max_messages)
     if text is None:
         print("No file written.")
         return 1
     data = text.encode("ascii")
-    result = check_quarterly_file(data, layout, profile, report.tax_year, report.quarter, source=report)
+    result = check(data, layout, profile, report.tax_year, report.quarter, source=report)
     out = Path(args.out or profile["default_file_name"].format(year=report.tax_year, quarter=report.quarter))
     if not result.ok:
         print(format_report(result, title="Round-trip check"))
@@ -159,7 +176,9 @@ def cmd_ui(args) -> int:
     out.write_bytes(data)
     m1, m2, m3 = report.employed_12th_counts
     print(f"Wrote {out} ({len(data):,} bytes) for {profile['state_name']} ({profile['agency']})")
-    where = "in the RT record" if "RT" in profile.get("records", []) else "not in the file; see the profile notes"
+    records = profile.get("records", [])
+    where = ("in the RT record" if "RT" in records else "in the S, T and F records" if "T" in records
+             else "not in the file; see the profile notes")
     print(f"Employees on the payroll on the 12th of each month: {m1}, {m2}, {m3} ({where})")
     if profile.get("provisional"):
         print(f"PROVISIONAL: {profile.get('provisional_note', '')}")
@@ -168,14 +187,14 @@ def cmd_ui(args) -> int:
 
 
 def cmd_check_ui(args) -> int:
-    profile = report_profile(args.state, "ui_quarterly", args.year or _year_in_file(Path(args.file)))
+    profile = report_profile(args.state, UI_REPORTS[args.format], args.year or _year_in_file(Path(args.file)))
     layout = profile_layout(profile)
+    _, check = _ui_writer_and_checker(layout)
     source = None
     if args.input:
         source, read_issues = _load_quarterly(args, profile)
         _print_issues("Input notes", read_issues, limit=args.max_messages)
-    result = check_quarterly_file(Path(args.file), layout, profile, profile["tax_year"], args.quarter,
-                                  source=source)
+    result = check(Path(args.file), layout, profile, profile["tax_year"], args.quarter, source=source)
     print(format_report(result, title=f"Check of {args.file}"))
     return 0 if result.ok else 1
 
@@ -204,7 +223,7 @@ def cmd_show(args) -> int:
     lines = data.replace("\r\n", "\n").rstrip("\n").split("\n")
     shown = 0
     for i, line in enumerate(lines, 1):
-        rt = line[:2]
+        rt = line[:1] if layout.format == "ICESA" else line[:2]
         if args.record and rt != args.record.upper():
             continue
         if args.limit and shown >= args.limit:
@@ -353,6 +372,8 @@ def build_parser() -> argparse.ArgumentParser:
     def ui_args(sp, required: bool):
         sp.add_argument("--state", required=True, choices=available_states())
         sp.add_argument("--quarter", required=True, type=int, choices=[1, 2, 3, 4])
+        sp.add_argument("--format", choices=sorted(UI_REPORTS), default="efw2",
+                        help="file format: efw2 (default) or icesa")
         sp.add_argument("--input", required=required,
                         help="workbook with a W-2 sheet and a quarterly wages sheet (.xlsx)")
         sp.add_argument("--mapping", default="quarterly_standard",
@@ -388,7 +409,7 @@ def build_parser() -> argparse.ArgumentParser:
     sh.add_argument("--show-ssn", action="store_true", help="print full SSNs")
     sh.add_argument("--state", choices=available_states(),
                     help="read the file with this state's own record definitions (with --report)")
-    sh.add_argument("--report", default="w2", choices=["w2", "ui_quarterly"],
+    sh.add_argument("--report", default="w2", choices=["w2", "ui_quarterly", "ui_quarterly_icesa"],
                     help="which of the state's reports the file is (default w2)")
     sh.add_argument("--year", type=int, help="tax year (default: the year in the file)")
     sh.set_defaults(func=cmd_show)
