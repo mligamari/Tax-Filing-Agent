@@ -127,11 +127,33 @@ compares it with the workbook, the same way `check` does for W-2 files, and a te
 that our file has numbers in exactly the positions where VEC's sample has them
 ([`tests/data/`](tests/data/) holds VEC's samples).
 
-**Still to confirm with a test upload.** VEC's sample is a template of zeros with no field
-names. Where each RT total goes is inferred from the sample's field sizes and Form FC-20,
-and one two-digit RT field (positions 11-12, `00` in the sample) is unidentified; every run
-prints this. The details are in [`taxfiling/states/va.json`](taxfiling/states/va.json), so
-a correction is a profile change, not new code.
+**Tested against VEC Web Upload (December 7, 2026).** The 2025 Q4 example file
+([`VEC UI 2025 Q4.txt`](examples/va_2025/output/VEC%20UI%202025%20Q4.txt)) was uploaded to
+the live portal as form type "VEC: FC-20 EFW2/MMREF" and deleted without being submitted.
+The portal accepted the file's structure and read each employee record. The only errors
+it reported were on the employee records, all of the same kind:
+
+```text
+Line 3: VEC Account Number: 0000918274 is not a valid VEC Account Number
+...
+```
+
+That error is expected: the account number is made up, like everything else in the
+example. It also shows that the portal reads the 10-digit account from the place and in
+the format this file uses (RS positions 248-267). No error was reported for names, SSNs,
+wages or the quarter.
+
+What the test cannot show: VEC validates a file completely only against a real, registered
+employer account, and VEC confirmed by email that it has no test account. So a clean
+validation needs real payroll data, which this portfolio project does not use. VEC's reply
+also says an EFW2 (MMREF) upload carries the payroll part of the report, and the tax report
+is added in the portal as a separate step before anything is submitted.
+
+Still inferred: VEC's sample is a template of zeros with no field names. Where each RT total
+goes comes from the sample's field sizes and Form FC-20, and one two-digit RT field
+(positions 11-12, `00` in the sample) is unidentified; every run prints this. The details
+are in [`taxfiling/states/va.json`](taxfiling/states/va.json), so a correction is a profile
+change, not new code.
 
 ## Install and run
 
@@ -442,9 +464,10 @@ still the employer's decision.
   blank), and the state-defined RV record (Virginia defines none, so none is written).
 * **The mapper** reads one row per employee with one column per box. A sheet with one row
   per Box 12 entry, or names in a single "Last, First" column, needs reshaping first.
-* **The VEC quarterly file** matches VEC's sample file, but the meaning of VEC's RT totals
-  fields is inferred (see above).
-* Next: a VEC test upload, then ICESA (VEC's ICESA sample is in `tests/data/`), more
+* **The VEC quarterly file** matches VEC's sample file and passed VEC Web Upload's checks
+  except for the made-up account number (see above). The meaning of VEC's RT totals fields
+  is inferred.
+* Next: ICESA (VEC's ICESA sample is in `tests/data/`), more
   states, and a simple local app.
 
 Before filing for real, upload a test file through the state's portal and compare

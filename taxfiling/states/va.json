@@ -65,7 +65,7 @@
       "portal": "VEC Web Upload (hosted by Virginia Tax), SUI tax report",
       "format": "EFW2 (VEC form type 'FC-20 EFW2/MMREF')",
       "provisional": true,
-      "provisional_note": "Matches VEC's own EFW2 sample file record for record, but VEC's sample is a template of zeros and placeholders with no field definitions. The VEC totals record (RT) is VEC-specific; the meaning of its fields is inferred from Form FC-20, and one two-digit field (positions 11-12) is unidentified. Upload a test file through VEC Web Upload and check its Line Counts and Validation Totals before filing.",
+      "provisional_note": "Matches VEC's own EFW2 sample file record for record, but VEC's sample is a template of zeros and placeholders with no field definitions. The VEC totals record (RT) is VEC-specific; the meaning of its fields is inferred from Form FC-20, and one two-digit field (positions 11-12) is unidentified. A test upload to VEC Web Upload on 2026-12-07 (synthetic data, not submitted) reported only the expected error for the made-up account number. Check Line Counts and Validation Totals on a real upload before submitting.",
       "layouts": {
         "2025": "efw2_ty2025",
         "2026": "efw2_ty2026"
