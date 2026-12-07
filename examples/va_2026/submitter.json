@@ -23,7 +23,10 @@
     "employment_code": "R",
     "ui_accounts": {
       "VA": "0000918274"
+    },
+    "ui_rates": {
+      "VA": "0.025"
     }
   },
-  "_note_ui": "ui_accounts: the employer's Virginia Employment Commission (VEC) account number, which VEC writes as exactly 10 digits with leading zeros (the workbook's Employer sheet shows the same fictional account, 0918274, without them)."
+  "_note_ui": "ui_accounts: the employer's Virginia Employment Commission (VEC) account number, which VEC writes as exactly 10 digits with leading zeros (the workbook's Employer sheet shows the same fictional account, 0918274, without them). ui_rates: the employer's VEC tax rate for the year (fictional, 2.5%, the same as the workbook's rate sheet), used by the ICESA file's T record."
 }

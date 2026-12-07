@@ -1,7 +1,7 @@
 # Tax-Filing-Agent
 
 Turns a spreadsheet of employee W-2 data into the fixed-width text files that state
-wage-reporting portals accept (EFW2 today, ICESA next), then reads the file back to
+wage-reporting portals accept (EFW2 and ICESA), then reads the file back to
 prove it says exactly what the spreadsheet says.
 
 It runs entirely on your own computer. Payroll files are full of Social Security
@@ -16,6 +16,43 @@ and [SECURITY.md](SECURITY.md).
 
 > All data in this repository is synthetic. The SSNs are random numbers attached to
 > made-up people at a made-up company.
+
+## Try the demo (about two minutes)
+
+A small screen in your browser walks through the whole job: pick a spreadsheet, see
+which column the agent thinks holds each W-2 box, fix anything it was unsure about,
+choose the state file, and download it after it has been checked. No API key is
+needed. It runs on your own computer, and nothing is sent anywhere.
+
+```bash
+git clone https://github.com/mligamari/Tax-Filing-Agent.git
+cd Tax-Filing-Agent
+python -m pip install -e .
+python -m taxfiling demo           # opens http://127.0.0.1:8765/ in your browser; Ctrl+C stops it
+```
+
+What to try:
+
+1. Click **Messy payroll export**. Its headers look like a real payroll system's
+   ("Fed W/H", "SS Wgs", "St", "Work State").
+2. Click **Propose a mapping**. The offline rules match 21 of the 23 required fields and leave
+   two highlighted, because two columns could each be the employee's state. Pick
+   **St** for `state` and **Work State** for `box15_state`.
+3. Choose **Virginia annual W-2 file** and click **Make the file and check it**. The
+   program writes the file, reads it back field by field and compares all 50 employees
+   with the spreadsheet. The file is offered for download only if every field matches.
+4. Open **What the AI would see** to read the exact message a model would get: column
+   headers and value shapes like `###-##-####`, never a value. The **Audit log** shows
+   what left the computer (with the offline rules, nothing).
+
+The tidy Virginia sample also makes the quarterly unemployment-insurance file for the
+Virginia Employment Commission, in EFW2 or ICESA format (marked provisional, see below).
+To use Claude instead of the offline rules, install `".[ai]"` and start the demo from a terminal where
+`ANTHROPIC_API_KEY` is set; the screen shows the exact message before you press Send.
+
+![Column mapping step, with two fields left for the person to choose](docs/demo-mapping.png)
+
+![Checked file: round-trip check passed, totals, masked preview and download](docs/demo-result.png)
 
 ## What works today
 
@@ -133,6 +170,48 @@ and one two-digit RT field (positions 11-12, `00` in the sample) is unidentified
 prints this. The details are in [`taxfiling/states/va.json`](taxfiling/states/va.json), so
 a correction is a profile change, not new code.
 
+**The same quarterly file in ICESA format** (VEC form type "VEC: ICESA Quarterly SUI").
+ICESA is the other fixed-width format state unemployment agencies use: 275-character
+records instead of EFW2's 512, with its own record types. Add `--format icesa`:
+
+```text
+$ python -m taxfiling ui --format icesa --state VA --quarter 2 \
+      --input examples/va_2025/w2_2025_va_synthetic.xlsx \
+      --submitter examples/va_2025/submitter.json
+
+Read 46 employees with 2025 Q2 wages for Blue Ridge Precision Components Inc from examples/va_2025/w2_2025_va_synthetic.xlsx
+...
+Wrote VEC UI ICESA 2025 Q2.txt (14,125 bytes) for Virginia (Virginia Employment Commission (VEC))
+Employees on the payroll on the 12th of each month: 43, 45, 44 (in the S, T and F records)
+Round-trip check: PASSED
+  Records: A 1, B 1, E 1, S 46, T 1, F 1
+  Compared with source: 46 employees, 414 fields
+  UI total wages              843,341.27
+  UI excess wages             816,394.52
+  UI taxable wages             26,946.75
+```
+
+* **A** (who sends the file) and **B** (basic information): the submitter's EIN, name and
+  address.
+* **E** (employer): EIN, name, address, `UTAX` and state code 51, the 10-digit VEC account
+  number, and the quarter's last month.
+* **S**, one per employee: SSN, name (letters only, first name up to 12), total, excess and
+  taxable wages for the quarter, whether the person was on the payroll on the 12th of each
+  month, and the quarter and year (`062025`).
+* **T** (employer totals): the number of employees, the three wage totals, the tax rate
+  (`.02500` for 2.5%), the tax due (taxable wages times the rate), and the monthly counts.
+  The rate is not on a W-2, so it comes from the settings file (`employer.ui_rates`).
+* **F** (final): the same counts and totals for the whole file.
+* CR/LF between records and none after the last, as in VEC's ICESA sample.
+
+VEC's ICESA sample has no field names either, but ICESA itself is a published standard, so
+here every position comes from the ICESA layout as the Texas Workforce Commission and the
+Alabama Department of Labor publish it, and a test checks that the layout reads VEC's sample
+with every value inside a defined field. Where VEC's sample and the standard disagree (the
+sample puts the employer's ZIP code in the ZIP+4 field, for example), the file follows the
+standard; `python -m taxfiling layout icesa_vec --unverified` lists those fields and the
+others whose meaning is inferred.
+
 ## Install and run
 
 Requires Python 3.10 or newer.
@@ -154,10 +233,11 @@ python -m pytest
 |---|---|
 | `w2` | Reads the workbook, validates it, builds the state file and runs the round-trip check on it. The file is saved only if there are no errors and the check passes. |
 | `check` | Checks any file against the layout and state rules. With `--input` it also compares every employee and amount with the source. |
-| `show` | Prints a file field by field with positions. SSNs are masked unless `--show-ssn` is given. Add `--state VA --report ui_quarterly` to read VEC's own RT record. |
-| `ui` | Writes a quarterly unemployment-insurance wage file for one quarter (`--quarter 1`-`4`) and runs its round-trip check. Virginia's is provisional (see above). |
+| `show` | Prints a file field by field with positions. SSNs are masked unless `--show-ssn` is given. Add `--state VA --report ui_quarterly` to read VEC's own RT record, or `--report ui_quarterly_icesa` for an ICESA file. |
+| `ui` | Writes a quarterly unemployment-insurance wage file for one quarter (`--quarter 1`-`4`) and runs its round-trip check: EFW2 by default, ICESA with `--format icesa`. Virginia's are provisional (see above). |
 | `check-ui` | Checks a quarterly UI file; with `--input`, also compares every employee and amount with the workbook. |
 | `layout` | Lists a layout table, with the page of SSA's spec that defines each field. |
+| `demo` | Opens the demo screen in your browser (see [Try the demo](#try-the-demo-about-two-minutes)). `--port` changes the port, `--no-browser` skips opening a window. |
 | `map` | Proposes a column mapping for a spreadsheet laid out differently from the sample, with fixed rules (default, offline), Claude (`--ai claude`) or a model on your computer (`--ai local`). `--dry-run` prints exactly what would be sent. |
 
 `check` and `show` read the tax year from the file and pick the matching layout. `w2`
@@ -415,7 +495,8 @@ what is left over.
 
 ## Privacy and security (the rest of the pipeline)
 
-* **No network access.** Only `map --ai claude` and `map --ai local` can open a connection.
+* **No network access.** Only `map --ai claude` and `map --ai local` (and the demo's Claude
+  option, which uses the same guarded client) can open a connection.
   A test runs the whole write, check and show cycle with Python's socket functions replaced
   by ones that fail, and another proves those commands never import an HTTP library.
 * **SSNs stay out of everything printed.** Console output, warnings and error
@@ -425,6 +506,13 @@ what is left over.
 * **What is checked is what is saved.** The round-trip check runs on the exact bytes
   before they are written, so a file that fails its check never sits on disk under
   the name the state expects.
+* **The demo screen is local only.** It listens on 127.0.0.1, answers only requests
+  addressed to 127.0.0.1 or localhost, and requires a random key that is made when it
+  starts and written only into its own page, so another web site open in the same browser
+  cannot use it. The page may load nothing from the internet (a strict
+  Content-Security-Policy), everything from the spreadsheet is shown as text, SSNs are masked
+  on screen, and uploads and finished files sit in a temporary folder deleted on exit.
+  Standard library only, so nothing extra to install.
 * **Real data stays out of git.** `.gitignore` excludes a `private/` folder for real
   workbooks and the mapping audit log, and only synthetic data is committed.
 
@@ -442,10 +530,12 @@ still the employer's decision.
   blank), and the state-defined RV record (Virginia defines none, so none is written).
 * **The mapper** reads one row per employee with one column per box. A sheet with one row
   per Box 12 entry, or names in a single "Last, First" column, needs reshaping first.
-* **The VEC quarterly file** matches VEC's sample file, but the meaning of VEC's RT totals
-  fields is inferred (see above).
-* Next: a VEC test upload, then ICESA (VEC's ICESA sample is in `tests/data/`), more
-  states, and a simple local app.
+* **The VEC quarterly files** match VEC's sample files, but the meaning of VEC's EFW2 RT
+  totals fields, and of a few ICESA fields, is inferred (see above).
+* **The demo** uses the synthetic submitter settings (`examples/va_<year>/submitter.json`)
+  for the RA record, and makes the quarterly files only from a workbook laid out like the
+  tidy sample.
+* Next: more states.
 
 Before filing for real, upload a test file through the state's portal and compare
 it with SSA's free AccuWage tool. This project is a portfolio piece, not tax advice.
@@ -480,13 +570,17 @@ taxfiling/
   validate.py          SSN, EIN, address and amount checks
   formats/efw2.py      W-2 model -> EFW2 records
   formats/efw2_quarterly.py  quarterly UI wages -> EFW2 RS records
+  formats/icesa.py     quarterly UI wages -> ICESA A, B, E, S, T, F records
   check.py             round-trip checker
-  check_quarterly.py   round-trip checker for quarterly UI files
+  check_quarterly.py   round-trip checker for quarterly UI files (EFW2)
+  check_icesa.py       round-trip checker for ICESA files
   cli.py               command line
+  demo/                the demo screen: app.py (pipeline), server.py (127.0.0.1 server), static/ (page)
 specs/ssa/             text of SSA's EFW2 specifications for 2025 and 2026
-tools/                 spec-text parser and layout builder
+tools/                 spec-text parser and layout builders (EFW2 from SSA's text, ICESA)
 examples/va_2025/      synthetic workbook, its generator, submitter settings, output
 examples/va_2026/      the same for tax year 2026
 examples/va_2025_messy/ the 2025 data as a messy payroll export, its generator and mapping
+docs/                  screenshots of the demo
 tests/                 pytest suite
 ```

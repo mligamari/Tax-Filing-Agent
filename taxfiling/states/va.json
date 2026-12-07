@@ -321,6 +321,74 @@
       },
       "default_file_name": "VEC UI {year} Q{quarter}.txt",
       "employee_taxable_wages": false
+    },
+    "ui_quarterly_icesa": {
+      "agency": "Virginia Employment Commission (VEC)",
+      "portal": "VEC Web Upload (hosted by Virginia Tax), SUI tax report",
+      "format": "ICESA (VEC form type 'VEC: ICESA Quarterly SUI')",
+      "provisional": true,
+      "provisional_note": "Field positions follow the published ICESA layout (Texas Workforce Commission's full layout, Alabama's condensed one) and agree with VEC's own ICESA sample file wherever the sample has a value. VEC publishes no field definitions, so a few choices are inferred: see the rules and the unverified fields in 'taxfiling layout icesa_vec --unverified'. Upload a test file through VEC Web Upload and check its Line Counts and Validation Totals before filing.",
+      "layouts": {
+        "2025": "icesa_vec",
+        "2026": "icesa_vec"
+      },
+      "default_year": 2025,
+      "records": [
+        "A",
+        "B",
+        "E",
+        "S",
+        "T",
+        "F"
+      ],
+      "record_values": {
+        "E": {
+          "state_code": "51",
+          "blocking_factor": "25"
+        },
+        "S": {
+          "state_code": "51"
+        }
+      },
+      "required_fields": {
+        "E": [
+          "payment_year",
+          "employer_ein",
+          "employer_name",
+          "state_code",
+          "state_ui_account",
+          "reporting_period"
+        ],
+        "S": [
+          "ssn",
+          "last_name",
+          "first_name",
+          "state_code",
+          "state_ui_account",
+          "reporting_quarter_year"
+        ]
+      },
+      "final_line_ending": false,
+      "rules": [
+        "Record set from VEC's ICESA sample: A (transmitter), B (basic information), E (employer), one S per employee, T (employer totals), F (final). 275 characters each, CR/LF between records and none after the last.",
+        "E: payment year 2-5, FEIN 6-14, employer name 24-73, address, city, state; UTAX at 167-170, state code 51 at 171-172, VEC account number at 173-182 (10 digits with leading zeros), last month of the quarter at 188-189 (03, 06, 09, 12), and 1 at 190 (S records follow).",
+        "S: SSN 2-10, last name 11-30 (20), first name 31-42 (12), middle initial 43, state code 51 at 44-45; UI total wages 64-77, excess wages 78-91, taxable wages 92-105; UTAX and the VEC account at 143-156; on the payroll on the 12th of months 1-3 at 212-214 (1 or 0); last month and year of the quarter at 215-220 (e.g. 122025). Other numeric fields are zeros, as in VEC's sample.",
+        "T: number of S records 2-8; total, excess and taxable wages 27-40, 41-54, 55-68; tax rate 82-87 as a decimal point and 5 digits (.02500 for 2.5%); taxes due 88-100 = taxable wages x rate, rounded to the cent; total payment due (175-185) and allocation amount (186-198) equal the taxes due, as in VEC's sample (INFERRED); employees on the payroll on the 12th of each month 227-233, 234-240, 241-247.",
+        "F: number of S records 2-11, number of E records 12-21, then the same wage totals and monthly counts as the T record (wider fields).",
+        "Names are letters only: punctuation is removed (O'Brien -> OBRIEN), as in every file this program writes. A first name longer than 12 letters is cut to 12, with a warning.",
+        "Where VEC's sample differs from the ICESA layout, this file follows ICESA: the E record's ZIP code goes at 154-158 (VEC's sample has it at 149-153, ICESA's ZIP+4 extension), the E record's name starts at 24 (the sample's EIN runs to 19 and its name starts at 29), and the A record's year and UTAX and the B record's EIN and UTAX are filled (blank in the sample).",
+        "The UI tax rate is not on a W-2 or in the wage sheet: it comes from the settings file, employer.ui_rates.VA (e.g. 0.025 for 2.5%). Without it the rate is left blank and taxes due are zero, with a warning."
+      ],
+      "source": {
+        "title": "VEC Web Upload Guide (July 2026); VEC sample file 'sample_ICESA_Quarterly_Wage_Report_VEC.txt' (received by email from VEC, 2026-11-19); ICESA layout as published by the Texas Workforce Commission and the Alabama Department of Labor",
+        "url": "https://www.tax.virginia.gov/sites/default/files/inline-files/vec-web-upload-guide.pdf"
+      },
+      "account_number": {
+        "pattern": "^[0-9]{10}$",
+        "description": "VEC account number: exactly 10 digits, with its leading zeros (e.g. 0001234567)",
+        "digits": 10
+      },
+      "default_file_name": "VEC UI ICESA {year} Q{quarter}.txt"
     }
   }
 }

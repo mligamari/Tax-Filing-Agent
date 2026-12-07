@@ -72,7 +72,7 @@ class Efw2Builder:
                                  f"{width} characters")
         return value[:width]
 
-    def _name(self, value: str, record: str, key: str, where: str) -> str:
+    def _name(self, value: str, record: str, key: str, where: str, *, truncate: bool = False) -> str:
         """A person's name part with punctuation removed (O'Brien -> OBRIEN, St. Clair -> ST CLAIR,
         Batista-Cruz -> BATISTACRUZ), as state wage files expect; a profile can keep it with
         "keep_name_punctuation". Then checked against the field width."""
@@ -87,7 +87,7 @@ class Efw2Builder:
                     self.issues.warning(where, f"{record} {label}: punctuation removed, '{value}' written as "
                                                f"'{cleaned.upper()}'")
             value = cleaned
-        return self._fit(value, record, key, where)
+        return self._fit(value, record, key, where, truncate=truncate)
 
     def _address(self, addr: Address, record: str, prefix: str, where: str) -> dict[str, str]:
         """Street goes in the delivery address. A unit (Apt, Suite...) that does not fit moves to

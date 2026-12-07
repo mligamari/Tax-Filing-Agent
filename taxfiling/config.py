@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+from decimal import Decimal
 from pathlib import Path
 
 from .model import Address, Contact, Employer, Submitter
@@ -51,4 +52,6 @@ def apply_employer_settings(employer: Employer, settings: dict, submitter: Submi
     employer.terminating_business = bool(settings.get("terminating_business", False))
     for state, account in settings.get("ui_accounts", {}).items():
         employer.ui_accounts[state.upper()] = str(account)
+    for state, rate in settings.get("ui_rates", {}).items():
+        employer.ui_rates[state.upper()] = Decimal(str(rate))
     return employer

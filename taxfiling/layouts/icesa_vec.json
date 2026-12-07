@@ -1,0 +1,1718 @@
+{
+ "format": "ICESA",
+ "title": "ICESA quarterly UI wage file, as used by the Virginia Employment Commission (VEC)",
+ "record_length": 275,
+ "line_ending": "\r\n",
+ "sources": {
+  "icesa-twc": {
+   "title": "Texas Workforce Commission, ICESA Format - QuickFile Wage Reporting Program (ICESA format published by NASWA, with fields defined for Texas)",
+   "url": "https://twc.texas.gov/sites/default/files/ui/docs/icesa-tape-format-with-c3-c4-mwr-allocation-data-information-twc.pdf"
+  },
+  "icesa-alabama": {
+   "title": "Alabama Department of Labor, ICESA Format for Magnetic Media (275) (Condensed)",
+   "url": "https://labor.alabama.gov/uc/filespec/ADOL_ICESA.pdf"
+  },
+  "vec-sample-icesa": {
+   "title": "VEC sample file sample_ICESA_Quarterly_Wage_Report_VEC.txt (received from VEC by email, 2026-11-19); copy in tests/data/vec_sample_icesa_quarterly.txt"
+  }
+ },
+ "records": {
+  "A": {
+   "name": "Transmitter",
+   "fields": [
+    {
+     "key": "record_id",
+     "name": "Record Identifier",
+     "start": 1,
+     "end": 1,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "A"
+    },
+    {
+     "key": "payment_year",
+     "name": "Payment Year",
+     "start": 2,
+     "end": 5,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ],
+     "verified": false,
+     "notes": "ICESA: year being reported (YYYY). VEC's sample leaves it blank; this program fills it"
+    },
+    {
+     "key": "transmitter_ein",
+     "name": "Transmitter Federal EIN",
+     "start": 6,
+     "end": 14,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "taxing_entity_code",
+     "name": "Taxing Entity Code",
+     "start": 15,
+     "end": 18,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama"
+     ],
+     "verified": false,
+     "notes": "ICESA: constant UTAX. VEC's sample leaves it blank; this program fills it"
+    },
+    {
+     "key": "blank_19",
+     "name": "Blank",
+     "start": 19,
+     "end": 23,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "transmitter_name",
+     "name": "Transmitter Name",
+     "start": 24,
+     "end": 73,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "transmitter_address",
+     "name": "Transmitter Street Address",
+     "start": 74,
+     "end": 113,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "transmitter_city",
+     "name": "Transmitter City",
+     "start": 114,
+     "end": 138,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "transmitter_state",
+     "name": "Transmitter State",
+     "start": 139,
+     "end": 140,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "blank_141",
+     "name": "Blank",
+     "start": 141,
+     "end": 153,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "transmitter_zip",
+     "name": "Transmitter ZIP Code",
+     "start": 154,
+     "end": 158,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "transmitter_zip_ext",
+     "name": "Transmitter ZIP Code Extension",
+     "start": 159,
+     "end": 163,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "contact_name",
+     "name": "Transmitter Contact",
+     "start": 164,
+     "end": 193,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "contact_phone",
+     "name": "Transmitter Contact Telephone Number",
+     "start": 194,
+     "end": 203,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "contact_phone_ext",
+     "name": "Telephone Extension/Box",
+     "start": 204,
+     "end": 207,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "authorization_number",
+     "name": "Media Transmitter/Authorization Number",
+     "start": 208,
+     "end": 213,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "c3_indicator",
+     "name": "C-3 Data Indicator (Texas only)",
+     "start": 214,
+     "end": 214,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_215",
+     "name": "Blank",
+     "start": 215,
+     "end": 219,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "allocation_list_indicator",
+     "name": "Allocation List Indicator",
+     "start": 220,
+     "end": 220,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "service_agent_id",
+     "name": "Service Agent ID",
+     "start": 221,
+     "end": 229,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "total_remittance",
+     "name": "Total Remittance Amount",
+     "start": 230,
+     "end": 242,
+     "type": "M",
+     "sources": [
+      "icesa-twc"
+     ],
+     "empty": "blank"
+    },
+    {
+     "key": "media_creation_date",
+     "name": "Media Creation Date (MMDDYYYY)",
+     "start": 243,
+     "end": 250,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_251",
+     "name": "Blank",
+     "start": 251,
+     "end": 275,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    }
+   ]
+  },
+  "B": {
+   "name": "Basic Information (Authorization)",
+   "fields": [
+    {
+     "key": "record_id",
+     "name": "Record Identifier",
+     "start": 1,
+     "end": 1,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "B"
+    },
+    {
+     "key": "payment_year",
+     "name": "Year",
+     "start": 2,
+     "end": 5,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "transmitter_ein",
+     "name": "Transmitter Federal EIN",
+     "start": 6,
+     "end": 14,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ],
+     "verified": false,
+     "notes": "VEC's sample leaves it blank; this program fills it as ICESA asks"
+    },
+    {
+     "key": "blank_15",
+     "name": "Computer",
+     "start": 15,
+     "end": 22,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_23",
+     "name": "Internal Label",
+     "start": 23,
+     "end": 24,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_25",
+     "name": "Blank",
+     "start": 25,
+     "end": 25,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_26",
+     "name": "Density",
+     "start": 26,
+     "end": 27,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_28",
+     "name": "Recording Code",
+     "start": 28,
+     "end": 30,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_31",
+     "name": "Number of Tracks",
+     "start": 31,
+     "end": 32,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_33",
+     "name": "Blocking Factor",
+     "start": 33,
+     "end": 34,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "taxing_entity_code",
+     "name": "Taxing Entity Code",
+     "start": 35,
+     "end": 38,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ],
+     "verified": false,
+     "notes": "ICESA: constant UTAX. VEC's sample leaves it blank; this program fills it"
+    },
+    {
+     "key": "blank_39",
+     "name": "Blank",
+     "start": 39,
+     "end": 146,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "organization_name",
+     "name": "Organization Name",
+     "start": 147,
+     "end": 190,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "organization_address",
+     "name": "Street Address",
+     "start": 191,
+     "end": 225,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "organization_city",
+     "name": "City",
+     "start": 226,
+     "end": 245,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "organization_state",
+     "name": "State",
+     "start": 246,
+     "end": 247,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "blank_248",
+     "name": "Blank",
+     "start": 248,
+     "end": 252,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "organization_zip",
+     "name": "ZIP Code",
+     "start": 253,
+     "end": 257,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "organization_zip_ext",
+     "name": "ZIP Code Extension",
+     "start": 258,
+     "end": 262,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_263",
+     "name": "Blank",
+     "start": 263,
+     "end": 275,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    }
+   ]
+  },
+  "E": {
+   "name": "Employer",
+   "fields": [
+    {
+     "key": "record_id",
+     "name": "Record Identifier",
+     "start": 1,
+     "end": 1,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "E"
+    },
+    {
+     "key": "payment_year",
+     "name": "Payment Year",
+     "start": 2,
+     "end": 5,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "employer_ein",
+     "name": "Federal EIN",
+     "start": 6,
+     "end": 14,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "blank_15",
+     "name": "Blank",
+     "start": 15,
+     "end": 23,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "employer_name",
+     "name": "Employer Name",
+     "start": 24,
+     "end": 73,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y",
+     "notes": "VEC's sample starts the name at 29, after a 14-digit EIN; ICESA starts it at 24"
+    },
+    {
+     "key": "employer_address",
+     "name": "Employer Street Address",
+     "start": 74,
+     "end": 113,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "employer_city",
+     "name": "Employer City",
+     "start": 114,
+     "end": 138,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "employer_state",
+     "name": "Employer State",
+     "start": 139,
+     "end": 140,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "notes": "Alabama's condensed layout calls 139-140 the state code"
+    },
+    {
+     "key": "blank_141",
+     "name": "Blank",
+     "start": 141,
+     "end": 148,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "employer_zip_ext",
+     "name": "ZIP Code Extension",
+     "start": 149,
+     "end": 153,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ],
+     "verified": false,
+     "notes": "ICESA: ZIP+4 extension here, ZIP code at 154-158. VEC's sample has the 5-digit ZIP here; this program follows ICESA"
+    },
+    {
+     "key": "employer_zip",
+     "name": "ZIP Code",
+     "start": 154,
+     "end": 158,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ],
+     "verified": false,
+     "notes": "see 149-153"
+    },
+    {
+     "key": "blank_159",
+     "name": "Blank",
+     "start": 159,
+     "end": 159,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "type_of_employment",
+     "name": "Type of Employment",
+     "start": 160,
+     "end": 160,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blocking_factor",
+     "name": "Blocking Factor",
+     "start": 161,
+     "end": 162,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "verified": false,
+     "notes": "'25' in VEC's sample, written the same; Texas leaves it blank"
+    },
+    {
+     "key": "establishment_number",
+     "name": "Establishment Number or Coverage Group/PRU",
+     "start": 163,
+     "end": 166,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "taxing_entity_code",
+     "name": "Taxing Entity Code",
+     "start": 167,
+     "end": 170,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "value": "UTAX"
+    },
+    {
+     "key": "state_code",
+     "name": "State Code (FIPS)",
+     "start": 171,
+     "end": 172,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "state_ui_account",
+     "name": "State Unemployment Insurance Account Number",
+     "start": 173,
+     "end": 182,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y",
+     "notes": "VEC account: 10 digits with leading zeros (VEC's sample and portal help; Alabama also uses 173-182)"
+    },
+    {
+     "key": "blank_183",
+     "name": "Blank (Texas: NAICS code)",
+     "start": 183,
+     "end": 187,
+     "type": "blank",
+     "sources": [
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "reporting_period",
+     "name": "Reporting Period (last month of the quarter)",
+     "start": 188,
+     "end": 189,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "no_workers",
+     "name": "No Workers/No Wages (1 = S records follow)",
+     "start": 190,
+     "end": 190,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "empty": "blank"
+    },
+    {
+     "key": "tax_type_code",
+     "name": "Tax Type Code",
+     "start": 191,
+     "end": 191,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "taxing_entity_code_2",
+     "name": "Taxing Entity Code (local)",
+     "start": 192,
+     "end": 196,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "state_control_number",
+     "name": "State Control Number",
+     "start": 197,
+     "end": 203,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "unit_number",
+     "name": "Unit Number",
+     "start": 204,
+     "end": 208,
+     "type": "N",
+     "sources": [
+      "icesa-twc"
+     ],
+     "empty": "blank"
+    },
+    {
+     "key": "blank_209",
+     "name": "Blank",
+     "start": 209,
+     "end": 255,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "foreign_indicator",
+     "name": "Foreign Indicator",
+     "start": 256,
+     "end": 256,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_257",
+     "name": "Blank",
+     "start": 257,
+     "end": 257,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "other_ein",
+     "name": "Other EIN",
+     "start": 258,
+     "end": 266,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_267",
+     "name": "Blank",
+     "start": 267,
+     "end": 275,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    }
+   ]
+  },
+  "S": {
+   "name": "Employee Wage",
+   "fields": [
+    {
+     "key": "record_id",
+     "name": "Record Identifier",
+     "start": 1,
+     "end": 1,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "S"
+    },
+    {
+     "key": "ssn",
+     "name": "Social Security Number",
+     "start": 2,
+     "end": 10,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "last_name",
+     "name": "Employee Last Name",
+     "start": 11,
+     "end": 30,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "first_name",
+     "name": "Employee First Name",
+     "start": 31,
+     "end": 42,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "middle_initial",
+     "name": "Employee Middle Initial",
+     "start": 43,
+     "end": 43,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "state_code",
+     "name": "State Code (FIPS)",
+     "start": 44,
+     "end": 45,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "blank_46",
+     "name": "Blank (Alabama: quarter and year)",
+     "start": 46,
+     "end": 49,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "total_gross_wages",
+     "name": "State QTR Total Gross Wages",
+     "start": 50,
+     "end": 63,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "notes": "zeros in VEC's sample and blank in Texas's; this program writes zeros"
+    },
+    {
+     "key": "ui_total_wages",
+     "name": "State QTR Unemployment Insurance Total Wages",
+     "start": 64,
+     "end": 77,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "ui_excess_wages",
+     "name": "State QTR Unemployment Insurance Excess Wages",
+     "start": 78,
+     "end": 91,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "ui_taxable_wages",
+     "name": "State QTR Unemployment Insurance Taxable Wages",
+     "start": 92,
+     "end": 105,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "sdi_taxable_wages",
+     "name": "Quarterly State Disability Insurance Taxable Wages",
+     "start": 106,
+     "end": 120,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "tip_wages",
+     "name": "Quarterly Tip Wages",
+     "start": 121,
+     "end": 129,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "weeks_worked",
+     "name": "Number of Weeks Worked",
+     "start": 130,
+     "end": 131,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "hours_worked",
+     "name": "Number of Hours Worked",
+     "start": 132,
+     "end": 134,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "blank_135",
+     "name": "Blank",
+     "start": 135,
+     "end": 142,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "taxing_entity_code",
+     "name": "Taxing Entity Code",
+     "start": 143,
+     "end": 146,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "UTAX"
+    },
+    {
+     "key": "state_ui_account",
+     "name": "State Unemployment Insurance Account Number",
+     "start": 147,
+     "end": 156,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "required": "Y",
+     "notes": "VEC account, 10 digits (Alabama: 147-156; Texas: 9 digits at 147-155)"
+    },
+    {
+     "key": "blank_157",
+     "name": "Blank (Texas: NAICS and unit codes)",
+     "start": 157,
+     "end": 176,
+     "type": "blank",
+     "sources": [
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "state_taxable_wages",
+     "name": "State Taxable Wages (income tax)",
+     "start": 177,
+     "end": 190,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "state_income_tax",
+     "name": "State Income Tax Withheld",
+     "start": 191,
+     "end": 204,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "seasonal_indicator",
+     "name": "Seasonal Indicator",
+     "start": 205,
+     "end": 206,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "employer_health_insurance",
+     "name": "Employer Health Insurance Code",
+     "start": 207,
+     "end": 207,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "employee_health_insurance",
+     "name": "Employee Health Insurance Code",
+     "start": 208,
+     "end": 208,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "probationary_code",
+     "name": "Probationary Code",
+     "start": 209,
+     "end": 209,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "officer_code",
+     "name": "Officer Code",
+     "start": 210,
+     "end": 210,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "wage_plan_code",
+     "name": "Wage Plan Code",
+     "start": 211,
+     "end": 211,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "month1_employment",
+     "name": "Month 1 Employment (1 = on the payroll on the 12th)",
+     "start": 212,
+     "end": 212,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month2_employment",
+     "name": "Month 2 Employment",
+     "start": 213,
+     "end": 213,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month3_employment",
+     "name": "Month 3 Employment",
+     "start": 214,
+     "end": 214,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "reporting_quarter_year",
+     "name": "Reporting Quarter and Year (MMYYYY, last month)",
+     "start": 215,
+     "end": 220,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "required": "Y"
+    },
+    {
+     "key": "date_first_employed",
+     "name": "Date First Employed",
+     "start": 221,
+     "end": 226,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "date_of_separation",
+     "name": "Date of Separation",
+     "start": 227,
+     "end": 232,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_233",
+     "name": "Blank",
+     "start": 233,
+     "end": 275,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    }
+   ]
+  },
+  "T": {
+   "name": "Employer Total",
+   "fields": [
+    {
+     "key": "record_id",
+     "name": "Record Identifier",
+     "start": 1,
+     "end": 1,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "T"
+    },
+    {
+     "key": "employee_count",
+     "name": "Total Number of Employees (S records)",
+     "start": 2,
+     "end": 8,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "count_of": "S"
+    },
+    {
+     "key": "taxing_entity_code",
+     "name": "Taxing Entity Code",
+     "start": 9,
+     "end": 12,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "UTAX"
+    },
+    {
+     "key": "total_gross_wages",
+     "name": "State QTR Total Gross Wages for Employer",
+     "start": 13,
+     "end": 26,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "ui_total_wages",
+     "name": "State QTR UI Total Wages for Employer",
+     "start": 27,
+     "end": 40,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "sum_of": "ui_total_wages"
+    },
+    {
+     "key": "ui_excess_wages",
+     "name": "State QTR UI Excess Wages for Employer",
+     "start": 41,
+     "end": 54,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "sum_of": "ui_excess_wages"
+    },
+    {
+     "key": "ui_taxable_wages",
+     "name": "State QTR UI Taxable Wages for Employer",
+     "start": 55,
+     "end": 68,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "sum_of": "ui_taxable_wages"
+    },
+    {
+     "key": "tip_wages",
+     "name": "Quarterly Tip Wages for Employer",
+     "start": 69,
+     "end": 81,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "ui_tax_rate",
+     "name": "UI Tax Rate This Quarter (decimal point and 5 digits, e.g. .02620)",
+     "start": 82,
+     "end": 87,
+     "type": "A",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "ui_tax_due",
+     "name": "State QTR UI Taxes Due (taxable wages x rate)",
+     "start": 88,
+     "end": 100,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "notes": "VEC's sample: 177,703.97 x .02620 = 4,655.84, as ICESA defines it"
+    },
+    {
+     "key": "prior_underpayment",
+     "name": "Previous Quarter(s) Underpayment",
+     "start": 101,
+     "end": 111,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "interest",
+     "name": "Interest",
+     "start": 112,
+     "end": 122,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "penalty",
+     "name": "Penalty",
+     "start": 123,
+     "end": 133,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "credit_overpayment",
+     "name": "Credit/Overpayment",
+     "start": 134,
+     "end": 144,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "employer_assessment_rate",
+     "name": "Employer Assessment Rate",
+     "start": 145,
+     "end": 148,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "employer_assessment",
+     "name": "Employer Assessment Amount",
+     "start": 149,
+     "end": 159,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "employee_assessment_rate",
+     "name": "Employee Assessment Rate",
+     "start": 160,
+     "end": 163,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "employee_assessment",
+     "name": "Employee Assessment Amount",
+     "start": 164,
+     "end": 174,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "total_payment_due",
+     "name": "Total Payment Due",
+     "start": 175,
+     "end": 185,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "verified": false,
+     "notes": "equals the taxes due in VEC's sample; written the same (no interest, penalty or credit)"
+    },
+    {
+     "key": "allocation_amount",
+     "name": "Allocation Amount",
+     "start": 186,
+     "end": 198,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "verified": false,
+     "notes": "equals the taxes due in VEC's sample; written the same"
+    },
+    {
+     "key": "wages_subject_to_income_tax",
+     "name": "Wages Subject to State Income Tax",
+     "start": 199,
+     "end": 212,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "state_income_tax",
+     "name": "State Income Tax Withheld",
+     "start": 213,
+     "end": 226,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month1_employees",
+     "name": "Month 1 Employment for Employer",
+     "start": 227,
+     "end": 233,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month2_employees",
+     "name": "Month 2 Employment for Employer",
+     "start": 234,
+     "end": 240,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month3_employees",
+     "name": "Month 3 Employment for Employer",
+     "start": 241,
+     "end": 247,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "county_code",
+     "name": "County Code",
+     "start": 248,
+     "end": 250,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "outside_county_employees",
+     "name": "Outside County Employees",
+     "start": 251,
+     "end": 257,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "document_control_number",
+     "name": "Document Control Number",
+     "start": 258,
+     "end": 267,
+     "type": "A",
+     "sources": [
+      "icesa-twc"
+     ]
+    },
+    {
+     "key": "blank_268",
+     "name": "Blank",
+     "start": 268,
+     "end": 275,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "name": "Final",
+   "fields": [
+    {
+     "key": "record_id",
+     "name": "Record Identifier",
+     "start": 1,
+     "end": 1,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "F"
+    },
+    {
+     "key": "employee_count",
+     "name": "Total Number of Employees in File",
+     "start": 2,
+     "end": 11,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "icesa-alabama",
+      "vec-sample-icesa"
+     ],
+     "count_of": "S"
+    },
+    {
+     "key": "employer_count",
+     "name": "Total Number of Employers in File",
+     "start": 12,
+     "end": 21,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "count_of": "E"
+    },
+    {
+     "key": "taxing_entity_code",
+     "name": "Taxing Entity Code",
+     "start": 22,
+     "end": 25,
+     "type": "const",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "value": "UTAX"
+    },
+    {
+     "key": "total_gross_wages",
+     "name": "Quarterly Total Gross Wages in File",
+     "start": 26,
+     "end": 40,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "ui_total_wages",
+     "name": "Quarterly State UI Total Wages in File",
+     "start": 41,
+     "end": 55,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "sum_of": "ui_total_wages"
+    },
+    {
+     "key": "ui_excess_wages",
+     "name": "Quarterly State UI Excess Wages in File",
+     "start": 56,
+     "end": 70,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "sum_of": "ui_excess_wages"
+    },
+    {
+     "key": "ui_taxable_wages",
+     "name": "Quarterly State UI Taxable Wages in File",
+     "start": 71,
+     "end": 85,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ],
+     "sum_of": "ui_taxable_wages"
+    },
+    {
+     "key": "sdi_taxable_wages",
+     "name": "Quarterly State Disability Insurance Taxable Wages in File",
+     "start": 86,
+     "end": 100,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "tip_wages",
+     "name": "Quarterly Tip Wages in File",
+     "start": 101,
+     "end": 115,
+     "type": "M",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month1_employees",
+     "name": "Month 1 Employment for Employers in File",
+     "start": 116,
+     "end": 123,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month2_employees",
+     "name": "Month 2 Employment for Employers in File",
+     "start": 124,
+     "end": 131,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "month3_employees",
+     "name": "Month 3 Employment for Employers in File",
+     "start": 132,
+     "end": 139,
+     "type": "N",
+     "sources": [
+      "icesa-twc",
+      "vec-sample-icesa"
+     ]
+    },
+    {
+     "key": "blank_140",
+     "name": "Blank",
+     "start": 140,
+     "end": 275,
+     "type": "blank",
+     "sources": [
+      "icesa-twc"
+     ]
+    }
+   ]
+  }
+ }
+}
